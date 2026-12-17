@@ -1,15 +1,16 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # IPA-first TTS
 
+在本地查找和输入 IPA 字符，转换拼写与罗马字，或编辑音素后合成英语语音。**Windows x64 实验版，语音仅支持 en-US 和 en-GB，时间戳为估算值。**
+
 [English](README.md) · [v0.3.0-alpha.1 实验包](https://github.com/styayur/ipa-first-tts/releases/tag/v0.3.0-alpha.1)
 
-**Alpha 预览版。** 当前语音仅支持英语，时间戳为估算，尚未达到稳定产品阶段。
+从发布页选择压缩包，对照相应的 SHA-256 文件校验。程序未签名，对应源码也在该发布页。
 
-**IPA-first TTS — An offline-first multilingual symbol palette and IPA-first speech tool.**
+- **字符面板与映射** · `ipa-symbol-palette-v0.3.0-alpha.1-windows-x64.zip` · `SHA256SUMS-v0.3.0-alpha.1-palette.txt`。运行 `ipa-symbol-palette.exe`，在目标编辑器中按 **Ctrl+Alt+Shift+I**。
+- **离线语音** · `ipa-first-tts-v0.3.0-alpha.1-windows-x64-offline.zip` · `SHA256SUMS-v0.3.0-alpha.1-tts.txt`。完整解压后运行 `Start-IPA-Studio.cmd`，打开终端打印的本机地址，保留配套 DLL。
 
-`v0.3.0-alpha.1` 实验预览版保留原有两个独立能力，并增加本地语言映射引擎：Windows 原生 **Symbol Palette 字符面板**，以及保留现有浏览器界面与 Rust 引擎的 **IPA Studio**。首批目录有 368 条精选记录，涉及常见 IPA，以及法语、德语、西班牙语、葡萄牙语、波兰语、捷克语、土耳其语和越南语的部分拉丁字符。目录覆盖、IPA Core 解析、后端词表支持和真实语言流程验证是四项不同能力；语音仍仅启用英语。
-
-打开面板或执行内置映射不加载 TTS 模型、浏览器运行时或 HTTP 服务；明确选择可选 G2P 方向时才启动本地 eSpeak 进程；`ipa-core` 与 `symbol-catalog` 都是独立可复用库。[验证记录](docs/validation/README.md) 区分原生实测、用户反馈、自动化检查与未验证范围。请仅下载 Release 实际列出的资产。
+![IPA Studio 界面](outputs/desktop.png)
 
 ## v0.3.0-alpha.1 语言映射
 
@@ -73,27 +74,13 @@ cargo build -p ipa-palette --release --locked
 
 完整包中将 `ipa-tts.exe` 与面板放在同一目录，即可发送至 IPA Studio；轻量面板无需它。Studio 的 IPA 编辑器也使用同一份可搜索目录。不支持的字符仍可复制；IPA 解析与后端适配明确报错，不静默删除。
 
-发布资产名为 `ipa-symbol-palette-v0.3.0-alpha.1-windows-x64.zip`（无模型），以及 `ipa-first-tts-v0.3.0-alpha.1-windows-x64-offline.zip`。请仅下载 [Releases](https://github.com/styayur/ipa-first-tts/releases) 实际列出的资产，并核对 SHA-256 与对应源码。SHA-256 不是代码签名；本轮无 Authenticode 证书。
-
-首期支持英语（en-US / en-GB）。语言标识为开放字符串，`zh`、`ja`、`fr`、`de` 可以由新 backend 启用；当前入口会明确拒绝这些语言，避免声称已经支持。
-
-IPA Studio 继续使用 Rust 提供的 loopback 浏览器界面与原生 HTML/CSS/JavaScript；字符面板使用 Rust/Win32 控件。无 npm、CDN、React 或 Tauri 运行时依赖，字体使用系统字体。字符功能无需模型、联网或 Studio 初始化。
-
-![IPA Studio 界面](outputs/desktop.png)
-
-## 已发布的历史 IPA Studio v0.1.0 / Windows x64
-
-从 [GitHub Releases](https://github.com/styayur/ipa-first-tts/releases/latest) 下载 `ipa-first-tts-v0.1.0-windows-x64-offline.zip`。在 Windows 10/11 x64 上完整解压后双击 `Start-IPA-Studio.cmd`，打开终端打印的本地地址。这个包包含 Kokoro 模型、eSpeak-NG、匹配的 sherpa/ONNX Runtime DLL 和应用目录内的 Microsoft VC++ runtime，无须安装 Rust、Python、Node 或 VC++ Redistributable，也无须联网。
-
-关闭终端或按 Ctrl+C 结束服务器。命令行操作可在解压目录运行：
+在完整解压的离线包中运行以下命令。
 
 ```powershell
 .\ipa-tts.exe doctor
 .\ipa-tts.exe demo outputs\quick-brown-fox.wav kokoro
 .\ipa-tts.exe synth "ˈʃiː" outputs\edited.wav kokoro
 ```
-
-下载包后，可用 `Get-FileHash .\ipa-first-tts-v0.1.0-windows-x64-offline.zip -Algorithm SHA256` 与同一 Release 的 `SHA256SUMS.txt` 比对。`corresponding-source.zip` 提供应用源码、Cargo vendored 依赖和 native 上游源码；源码获取与许可证边界见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## Quick start / Windows
 
