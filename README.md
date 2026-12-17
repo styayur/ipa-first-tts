@@ -1,13 +1,16 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # IPA-first TTS
 
-**Local spelling, named romanization and IPA mapping, with a native symbol palette and English speech tool.**
+Look up and insert IPA symbols, convert spellings locally, or edit phonemes before synthesizing English speech. **Experimental · Windows x64 · en-US and en-GB speech only.**
 
 [简体中文与完整技术参考](README.zh-CN.md) · [v0.3.0-alpha.1 experimental packages](https://github.com/styayur/ipa-first-tts/releases/tag/v0.3.0-alpha.1) · [Model setup](models/README.md)
 
-**v0.3.0-alpha.1 experimental preview.** Symbol Palette is an independent Rust/Win32 app; IPA Studio retains its Rust loopback HTTP server and plain browser UI. The offline catalog contains 368 curated IPA and Latin-script records associated with French, German, Spanish, Portuguese, Polish, Czech, Turkish and Vietnamese. This is selected character coverage. Speech remains English en-US/en-GB only. Catalog membership, IPA grammar acceptance, backend vocabulary and real language pipeline verification are four separate capabilities.
+Choose a ZIP from the release and verify it against the matching SHA-256 file. The builds are unsigned. Corresponding source is on the same release.
 
-Opening the palette and embedded mappings does not initialize speech models, a browser runtime or an HTTP server. An explicitly selected optional mapping G2P edge can run local eSpeak without synthesis. Both `ipa-core` and `symbol-catalog` remain independent reusable libraries. No npm/CDN/React/Tauri runtime is added. Native desktop verification and release status are tracked in [validation](docs/validation/README.md). Download only assets listed on the linked release.
+- **Symbols and mapping** · `ipa-symbol-palette-v0.3.0-alpha.1-windows-x64.zip` · `SHA256SUMS-v0.3.0-alpha.1-palette.txt`. Run `ipa-symbol-palette.exe`, focus the target editor and press **Ctrl+Alt+Shift+I**.
+- **Offline speech** · `ipa-first-tts-v0.3.0-alpha.1-windows-x64-offline.zip` · `SHA256SUMS-v0.3.0-alpha.1-tts.txt`. Extract the complete archive, run `Start-IPA-Studio.cmd` and open the printed loopback URL. Keep the native DLLs together.
+
+![Actual IPA Studio browser interface with editable phonemes, synthesis and playback controls](outputs/desktop.png)
 
 ## Language mapping / v0.3.0-alpha.1
 
@@ -82,25 +85,13 @@ Settings changes the shortcut, detecting conflicts while retaining the previous 
 
 The full package can place `ipa-tts.exe` beside the palette for **IPA Studio** transfer; the light package works without it. Studio also exposes the shared searchable catalog inside its IPA editor. Unsupported catalog characters stay copyable; IPA parsing and speech adapters fail explicitly instead of dropping them.
 
-Release asset names are `ipa-symbol-palette-v0.3.0-alpha.1-windows-x64.zip` (model-free) and `ipa-first-tts-v0.3.0-alpha.1-windows-x64-offline.zip`. Use only assets actually listed on [Releases](https://github.com/styayur/ipa-first-tts/releases), with their SHA-256 and corresponding source. Checksums are not signatures; these builds have no Authenticode certificate.
-
-![Actual IPA Studio browser interface with editable phonemes, synthesis and playback controls](outputs/desktop.png)
-
-## Previously published IPA Studio v0.1.0 / Windows x64
-
-From [v0.1.0](https://github.com/styayur/ipa-first-tts/releases/tag/v0.1.0), download `ipa-first-tts-v0.1.0-windows-x64-offline.zip`, compare its full SHA-256 with `SHA256SUMS.txt`, and extract the complete archive on Windows 10/11 x64. Run `Start-IPA-Studio.cmd` and open the local URL printed in its terminal.
-
-The offline package includes the model, eSpeak-NG, matching sherpa/ONNX Runtime DLLs and application-local Microsoft VC++ runtime. It requires no Rust, Python, Node.js, runtime installer or network connection. Keep the package together; copying only the EXE or mixing native DLL versions can break execution. Close the terminal or press Ctrl+C to stop the server.
-
-In the extracted directory:
+Run these commands in the extracted offline package.
 
 ```powershell
 .\ipa-tts.exe doctor
 .\ipa-tts.exe demo outputs\quick-brown-fox.wav kokoro
 .\ipa-tts.exe synth "ˈʃiː" outputs\edited.wav kokoro
 ```
-
-The release also supplies `corresponding-source.zip` with application, vendored Cargo and native upstream sources. Redistribution and source boundaries are recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Build and quick start
 
