@@ -526,16 +526,16 @@
     },
     {
       "name": "indexmap",
-      "version": "2.14.2",
+      "version": "2.15.0",
       "license": "Apache-2.0 OR MIT",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "notices": [
         {
-          "path": "licenses/rust/indexmap-2.14.2/LICENSE-APACHE",
+          "path": "licenses/rust/indexmap-2.15.0/LICENSE-APACHE",
           "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
         },
         {
-          "path": "licenses/rust/indexmap-2.14.2/LICENSE-MIT",
+          "path": "licenses/rust/indexmap-2.15.0/LICENSE-MIT",
           "sha256": "ecc269ef87fd38a1d98e30bfac9ba964a9dbd9315c3770fed98d4d7cb5882055"
         }
       ]
