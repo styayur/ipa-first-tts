@@ -5,6 +5,8 @@
 
 [English](README.md) · [v0.3.0-alpha.1 实验包](https://github.com/styayur/ipa-first-tts/releases/tag/v0.3.0-alpha.1)
 
+使用[正式版 v0.1.0](https://github.com/styayur/ipa-first-tts/releases/tag/v0.1.0) 时，请按该版本的说明安装并校验。下文介绍的是 **v0.3.0-alpha.1** 预览版的两个压缩包。
+
 从发布页选择压缩包，对照相应的 SHA-256 文件校验。程序未签名，对应源码也在该发布页。
 
 - **字符面板与映射** · `ipa-symbol-palette-v0.3.0-alpha.1-windows-x64.zip` · `SHA256SUMS-v0.3.0-alpha.1-palette.txt`。运行 `ipa-symbol-palette.exe`，在目标编辑器中按 **Ctrl+Alt+Shift+I**。
