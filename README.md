@@ -1,9 +1,11 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # IPA-first TTS
 
-Look up and insert IPA symbols, convert spellings locally, or edit phonemes before synthesizing English speech. **Experimental · Windows x64 · en-US and en-GB speech only.**
+Look up and insert IPA symbols, convert spellings locally, or edit phonemes before synthesizing English speech. **Experimental · Windows x64 · en-US and en-GB speech only. Timestamps are estimates.**
 
 [简体中文与完整技术参考](README.zh-CN.md) · [v0.3.0-alpha.1 experimental packages](https://github.com/styayur/ipa-first-tts/releases/tag/v0.3.0-alpha.1) · [Model setup](models/README.md)
+
+For the [last stable build, v0.1.0](https://github.com/styayur/ipa-first-tts/releases/tag/v0.1.0), use its own installation notes and checksums. The two ZIPs below belong to the **v0.3.0-alpha.1** preview.
 
 Choose a ZIP from the release and verify it against the matching SHA-256 file. The builds are unsigned. Corresponding source is on the same release.
 
