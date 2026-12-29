@@ -1169,16 +1169,16 @@
     },
     {
       "name": "tiny_http",
-      "version": "0.12.0",
+      "version": "0.12.2",
       "license": "MIT OR Apache-2.0",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "notices": [
         {
-          "path": "licenses/rust/tiny_http-0.12.0/LICENSE-APACHE",
+          "path": "licenses/rust/tiny_http-0.12.2/LICENSE-APACHE",
           "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
         },
         {
-          "path": "licenses/rust/tiny_http-0.12.0/LICENSE-MIT",
+          "path": "licenses/rust/tiny_http-0.12.2/LICENSE-MIT",
           "sha256": "e69bb98ae371fc43e5ef9cb1fc648762faf92edd93a8afd71411fac419b1b550"
         }
       ]
