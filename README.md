@@ -97,7 +97,7 @@ Run these commands in the extracted offline package.
 
 ## Build and quick start
 
-Install PowerShell 7 (`pwsh`), stable Rust MSVC, Visual Studio C++ Build Tools / Windows SDK, and Windows `curl.exe` / `tar.exe`. Run from the project root:
+Install PowerShell 7 (`pwsh`), stable Rust MSVC, Visual Studio C++ Build Tools / Windows SDK, and Windows `curl.exe` / `tar.exe`. Clone the project and run setup from its root.
 
 ```powershell
 git clone https://github.com/styayur/ipa-first-tts.git
@@ -108,7 +108,9 @@ cargo run -p ipa-desktop -- doctor
 cargo run -p ipa-desktop -- serve
 ```
 
-Setup downloads pinned tools/models; the first native Cargo build downloads the matching shared CPU runtime. The source checkout does not include those assets. Runtime is offline. See [model instructions](models/README.md) for local overrides and fully offline build preparation.
+On Windows, setup downloads the pinned tools and models. It uses lessmsi 2.12.9 to extract [eSpeak-NG 1.52.0](https://github.com/espeak-ng/espeak-ng/releases/tag/1.52.0) into `tools/espeak-ng/` without administrator access or a system install. To use your own copy, set `ESPEAK_NG` to the executable path and keep `espeak-ng-data/` beside it.
+
+The first native Cargo build downloads the matching shared CPU runtime. The source checkout does not include those assets. Runtime is offline. See [model instructions](models/README.md) for local overrides and fully offline build preparation.
 
 Open the exact printed URL, normally `http://127.0.0.1:17842`. Generate IPA from text, edit/validate phonemes, then Synthesize. The edited phonemes reach the selected backend rather than silently regenerating them from the original text. Play/Stop controls audio; Save WAV persists it. Highlighting is explicitly **Estimated timing**. Change a conflicting port with `cargo run -p ipa-desktop -- serve 17843`.
 
@@ -122,7 +124,7 @@ From the Windows v0.1.0 offline package:
 .\ipa-tts.exe g2p "The quick brown fox jumps over the lazy dog."
 ```
 
-Actual stdout recorded on 09-10-2026, exit 0 with bundled eSpeak-NG:
+The bundled eSpeak-NG returned the following output on 2026-10-09 and exited with code 0.
 
 ```text
 ðə kwˈɪk bɹˈa͡ʊn fˈɑːks d͡ʒˈʌmps ˌo͡ʊvɚ ðə lˈe͡ɪzi dˈɑːɡ

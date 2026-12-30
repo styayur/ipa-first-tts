@@ -45,9 +45,12 @@ with sync_playwright() as p:
     expect(page.locator('#symbol-results button')).to_have_count(0)
     expect(page.locator('#symbol-details')).to_have_text('No results / 没有结果')
     expect(page.locator('#symbol-copy')).to_be_disabled()
-    page.locator('#symbol-search').fill('')
+    # German alone and German orthography can both return eight symbols.
+    # Keep the no-match query until both filters are set so only the final
+    # response can satisfy the count before we test keyboard selection.
     page.locator('#symbol-language').select_option('de')
     page.locator('#symbol-category').select_option('orthography')
+    page.locator('#symbol-search').fill('')
     expect(page.locator('#symbol-results button')).to_have_count(8)
     assert set(page.locator('#symbol-results button').all_inner_texts()) == set('äöüÄÖÜßẞ')
     page.locator('#symbol-search').focus()
