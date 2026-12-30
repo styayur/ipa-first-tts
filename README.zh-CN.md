@@ -86,7 +86,7 @@ cargo build -p ipa-palette --release --locked
 
 ## Quick start / Windows
 
-需要 PowerShell 7（`pwsh`）、Rust stable MSVC、Visual Studio C++ Build Tools / Windows SDK，以及 Windows 的 `curl.exe` 和 `tar.exe`。所有命令均在此项目根目录运行：
+需要 PowerShell 7（`pwsh`）、Rust stable MSVC、Visual Studio C++ Build Tools / Windows SDK，以及 Windows 的 `curl.exe` 和 `tar.exe`。克隆项目后，进入仓库根目录运行安装脚本。
 
 ```powershell
 git clone https://github.com/styayur/ipa-first-tts.git
@@ -97,7 +97,9 @@ cargo run -p ipa-desktop -- doctor
 cargo run -p ipa-desktop -- serve
 ```
 
-在浏览器打开程序打印的 [本地地址](http://127.0.0.1:17842)。源码仓库不包含模型或工具二进制；源码构建时先运行 setup，完整 Release 包则已经包含这些资产。
+源码仓库不含工具和模型。安装脚本会下载指定版本的工具和模型，首次用 Cargo 构建时还会下载配套的 CPU 运行库。完整离线包已包含这些文件。运行时可以断网。
+
+请在浏览器中打开程序打印的地址，默认是 [本地服务地址](http://127.0.0.1:17842)。
 
 1. Text 中输入文本，点击 **Generate IPA**。
 2. 编辑 IPA；输入时自动执行 Unicode 规范化和校验。符号按钮插入到光标处。
@@ -109,29 +111,29 @@ cargo run -p ipa-desktop -- serve
 
 ### Actual G2P result
 
-From the extracted Windows offline v0.1.0 package:
+解压 Windows v0.1.0 离线包，在解压目录中运行以下命令。
 
 ```powershell
 .\ipa-tts.exe g2p "The quick brown fox jumps over the lazy dog."
 ```
 
-Actual stdout on 2026-10-09 (exit 0, bundled eSpeak-NG):
+2026-10-09 使用包内的 eSpeak-NG 运行时，程序以状态码 0 退出。以下是当时的标准输出。
 
 ```text
 ðə kwˈɪk bɹˈa͡ʊn fˈɑːks d͡ʒˈʌmps ˌo͡ʊvɚ ðə lˈe͡ɪzi dˈɑːɡ
 ```
 
-This demonstrates text-to-IPA only; it does not claim a new Kokoro synthesis or measured phoneme alignment. The existing real UI screenshot is retained.
+这条记录只验证了文本转 IPA。它没有重新运行 Kokoro 合成，也没有测量音素的起止时间。界面截图沿用原有记录。
 
 ## Architecture
 
 架构图唯一维护源见[英文版架构](README.md#architecture)。
 
-The UI runs against a Rust loopback HTTP server, not Tauri. The CLI uses the same Engine directly. G2P invokes eSpeak-NG as a child process; synthesis consumes the edited IpaSequence, not the original text. Kokoro uses a vocabulary adapter, temporary phoneme lexicon and native sherpa-onnx session. eSpeak is an explicitly selected fallback, not an automatic recovery path.
+Rust 本地 HTTP 服务为浏览器界面提供接口。该界面不使用 Tauri。命令行直接调用同一套 Engine。生成音素时，程序以子进程运行 eSpeak-NG。合成时，后端读取你编辑过的 `IpaSequence`，不会从原文重新生成音素。Kokoro 通过词表适配器、临时音素词典和原生 sherpa-onnx 会话合成语音。要改用 eSpeak，请手动选择，程序不会在出错时自动切换。
 
-Alignment follows synthesis: UniformAligner divides audio duration uniformly across phones and reports TimingQuality::Estimated. No forced aligner or measured phoneme timestamps are implemented. The server retains at most four WAV results in memory; CLI synthesis writes the selected output file. Host/Origin checks protect the loopback boundary; this is not a public authenticated service.
+合成后，`UniformAligner` 把音频时长均分给各个音素，标记为 `TimingQuality::Estimated`。当前没有强制对齐功能，也没有实测的音素时间戳。服务在内存中最多保留四份 WAV 结果，命令行会把音频写入指定文件。本机服务检查 Host 和 Origin，只适合在回环地址上使用，未提供公网身份验证。
 
-[Source evidence and diagram verification](docs/architecture/README.md).
+[源码依据与架构图验证](docs/architecture/README.md)。
 
 ```text
 ipa-first-tts/
