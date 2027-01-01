@@ -37,12 +37,14 @@
 不是通用 Hepburn 或语音转写。俄语 `Щука → Ŝuka` 的限定往返也不是 IPA 到拼写。
 英语 P2G 仅查所附词典的精确 IPA 候选，保留重音，不逐音素替换字母后声称还原原文。
 
+在解压后的字符面板目录中打开 PowerShell。最后一个示例还需要 eSpeak。
+
 ```powershell
-ipa-map languages
-ipa-map romanize --language ja --scheme cldr49-kana-subset --input コーヒー
-ipa-map map --language en-US --scheme cmudict-us-sample --input read --target ipa
-ipa-map ipa-to-text --language en-US --input /sˈi/
-ipa-map map --language fr --scheme espeak-fr-fr --input eau --target ipa
+.\ipa-map.exe languages
+.\ipa-map.exe romanize --language ja --scheme cldr49-kana-subset --input コーヒー
+.\ipa-map.exe map --language en-US --scheme cmudict-us-sample --input read --target ipa
+.\ipa-map.exe ipa-to-text --language en-US --input /sˈi/
+.\ipa-map.exe map --language fr --scheme espeak-fr-fr --input eau --target ipa
 ```
 
 `ipa-tts` 接受相同命令并输出 JSON。内置映射无需联网；通用英语、法语、西语 G2P
@@ -68,7 +70,7 @@ cargo build -p ipa-palette --release --locked
 标题显示当前版本，托盘提示显示实际保存的快捷键。快捷键也会一并隐藏映射与设置窗口。从其他目录启动副本时，会提示已有实例的位置，便于先退出旧版再切换。
 全局快捷键仅在面板运行期间有效，请先启动 EXE。右上角 × 隐藏窗口并保持驻留；“退出”会注销快捷键。本程序不设置开机自启。
 
-分类包含最近使用、收藏、IPA、语言字符、附加符号与组合。**复制**会明确替换剪贴板内容；**插入**校验原目标窗口及前台焦点后发送目录原始 UTF-16 序列，不改动剪贴板。请从目标应用用快捷键呼出；从托盘打开时使用复制。权限、远程会话或目标应用限制可能拒绝输入；应检查错误并主动选择复制。本轮无自动剪贴板粘贴回退，也不提升权限。
+分类包含最近使用、收藏、IPA、语言字符、附加符号与组合。**复制**会明确替换剪贴板内容；**插入**校验原目标窗口及前台焦点后发送目录原始 UTF-16 序列，不改动剪贴板。请从目标应用用快捷键呼出；从托盘打开时使用复制。权限、远程会话或目标应用限制可能拒绝输入；应检查错误并主动选择复制。插入失败时，程序不会自动改用剪贴板粘贴，也不会提升权限。
 
 **组合 +** 将完整候选追加到组合框，包括附加符号。组合框非空时，复制、插入与 Studio 使用组合内容，直到清空。附加符前的虚线圆圈及空格显示标记不会写入输出。详情码位用于核对字形，扩展字符可能需要目标应用具有适合字体。
 
@@ -143,7 +145,10 @@ ipa-first-tts/
 │   ├── g2p-espeak/       eSpeak-NG G2P、英语音素合成 fallback
 │   ├── tts-core/         TtsBackend、PhonemeAdapter、Audio、PCM16 WAV
 │   ├── tts-kokoro/       Kokoro 词表 adapter、sherpa-onnx CPU 推理
-│   └── alignment-core/  Aligner、TimingQuality、显式的估算 timing
+│   ├── alignment-core/  Aligner、TimingQuality、估算时间戳
+│   ├── symbol-catalog/  字符目录和搜索
+│   └── language-mapping/  拼写、罗马化和 IPA 映射
+├── apps/palette/          Windows 字符面板和 ipa-map 命令行
 ├── apps/desktop/
 │   ├── src/             CLI、本地 HTTP UI、应用编排
 │   ├── ui/              文本和 IPA 编辑、播放、音素显示
@@ -166,7 +171,7 @@ apps/desktop ──> g2p-espeak ──> ipa-core
              └─> alignment-core ──> tts-core / ipa-core
 ```
 
-核心 trait 为 Rust trait（不是 Kotlin）：
+语音处理使用以下 Rust 接口。
 
 ```rust
 // ipa-core
@@ -294,7 +299,7 @@ eSpeak fallback 将编辑后的英语 IPA 转为 eSpeak mnemonic `[[...]]` 音�
 cargo build --workspace --locked
 cargo test --workspace --locked
 cargo test -p ipa-desktop --test pipeline -- --ignored --test-threads=1
-cargo clippy --workspace --all-targets -- -D warnings
+cargo clippy --workspace --all-targets --locked -- -D warnings
 ```
 
 普通 `cargo test` 不要求本地模型，真实集成测试标为 ignored，需要显式运行。它们使用真实 eSpeak G2P、fallback 和 Kokoro CLI；验证 WAV、采样率、非静音、IPA 编辑影响、未知模型音素错误。Kokoro 集成用 public CLI 子进程，让 Windows 优先载入 EXE 旁的匹配 DLL，避免 `target/debug/deps` 下的测试进程误载系统自带旧 ORT。
@@ -350,7 +355,7 @@ cargo test -p ipa-desktop --no-default-features --offline
 | 组件 | 许可证 |
 |---|---|
 | `apps/desktop/`、`apps/palette/` 完整应用、CLI、UI、应用测试与组合可执行程序 | **GPL-3.0-or-later** |
-| `crates/` 六个独立、可复用 Rust 库（目录数据另按记录标注） | **MPL-2.0** |
+| `crates/` 七个独立、可复用 Rust 库（字符目录与语言映射数据另见[许可范围](licenses/README.md)） | **MPL-2.0** |
 | `scripts/` 与 CI 自动化 | **MIT** |
 | 独立编写的 README / Markdown 文档 | **CC BY 4.0** |
 | Kokoro 模型、eSpeak-NG、sherpa-onnx、ONNX Runtime、依赖和第三方数据 | **保留各自原许可证** |

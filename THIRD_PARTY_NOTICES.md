@@ -9,8 +9,8 @@ license is in `licenses/upstream/Unicode-3.0.txt`. First-party catalog selection
 labels and aliases are CC BY 4.0. No IPA chart image, audio or third-party font
 is redistributed. See [data provenance](docs/data-sources.md).
 
-All 120 locked Cargo packages and their license expressions are inventoried in
-`licenses/rust-dependencies.json`; exact upstream license/notice files are in
+`licenses/rust-dependencies.json` lists the packages in `Cargo.lock` and their
+license expressions. The upstream license and notice files are in
 `licenses/rust/`. For alternative licenses, permissive MIT/Apache/Zlib options
 are available; dual obligations such as Unicode/ISC notices are retained.
 The r-efi upstream crate places its license/copyright text in AUTHORS, retained
@@ -63,10 +63,14 @@ of their source does not imply that the application enables unrelated ASR featur
 
 ## Corresponding source / rebuilding
 
-Every binary Release provides `ipa-first-tts-v0.1.0-corresponding-source.zip` at
-[the same Release location](https://github.com/styayur/ipa-first-tts/releases/tag/v0.1.0).
-It contains the first-party source used for the executable, Cargo.lock, the
-unmodified vendored Rust dependencies, pinned native source snapshots (including
+Open the [release](https://github.com/styayur/ipa-first-tts/releases) matching
+your binary. For the full application, download
+`ipa-first-tts-<tag>-corresponding-source.zip`. For the standalone palette,
+download `ipa-symbol-palette-<tag>-source.zip`. Keep the leading `v` in the tag.
+
+The full application archive contains the first-party source used for the
+executable, Cargo.lock, the unmodified vendored Rust dependencies, pinned
+native source snapshots (including
 both GPL eSpeak distributions), notices, and native upstream build scripts.
 These materials are available without charge. Source links in native-sources.json
 provide additional equivalent public download locations for the upstream source.
