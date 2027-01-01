@@ -29,7 +29,7 @@ or synthesis compatibility; only eligible English IPA is sent to the speech
 editor. Native mapping workers do not send global input; Palette only fills the
 composition, and Insert retains its existing explicit target guards.
 
-Send vulnerability reports privately to [yurstya@gmail.com](mailto:yurstya@gmail.com), the maintainer's published contact. GitHub private vulnerability reporting is not currently enabled for this repository. Do not publish exploit details, personal paths, secrets, voice recordings or unpublished content in a public issue.
+Send vulnerability reports privately to [yurstya@gmail.com](mailto:yurstya@gmail.com), the maintainer's published contact. You can also [report a vulnerability privately on GitHub](https://github.com/styayur/ipa-first-tts/security/advisories/new). Do not publish exploit details, personal paths, secrets, voice recordings or unpublished content in a public issue.
 
 Include the affected version/commit, platform, backend, minimal reproduction and expected impact. Share only the data needed to reproduce the issue. Response is best effort; no response-time guarantee or mature security-support period is promised for this MVP.
 
