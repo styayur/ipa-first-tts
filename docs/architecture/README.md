@@ -6,9 +6,11 @@ The marked Mermaid block in [README](../../README.md) is the only maintained dia
 
 The UI runs against a Rust loopback HTTP server, not Tauri. The CLI uses the same Engine directly. G2P invokes eSpeak-NG as a child process; synthesis consumes the edited IpaSequence, not the original text. Kokoro uses a vocabulary adapter, temporary phoneme lexicon and native sherpa-onnx session. eSpeak is an explicitly selected fallback, not an automatic recovery path.
 
-The separate apps/palette Win32 executable depends only on symbol-catalog,
-serde/serde_json and Windows system bindings. It owns hotkeys, tray, guarded
-UTF-16 input and atomic local settings. It starts no TTS/server at launch.
+The [palette package](../../apps/palette/Cargo.toml) builds the Win32 palette
+and the `ipa-map` command. Its direct dependencies are `symbol-catalog`,
+`language-mapping`, `serde`, `serde_json` and, on Windows, `windows-sys`.
+The palette handles hotkeys, tray events, guarded UTF-16 input and atomic
+local settings. Launching it starts neither synthesis nor the local server.
 Studio and palette share one validated embedded JSON catalog and Rust query
 algorithm. Explicit Studio transfer starts a sibling child and opens a loopback
 URL fragment; no symbol text is sent in an HTTP query. The catalog has no
