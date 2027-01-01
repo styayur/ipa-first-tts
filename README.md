@@ -39,12 +39,14 @@ English P2G is finite exact dictionary lookup: homophones/heteronyms remain
 explicit, not an inverse reconstruction of original text. Unknown schemes,
 language/script mismatches and unmapped characters fail without substitution.
 
+Open PowerShell in the extracted palette folder. The last example also requires eSpeak.
+
 ```powershell
-ipa-map languages
-ipa-map romanize --language ja --scheme cldr49-kana-subset --input コーヒー
-ipa-map map --language en-US --scheme cmudict-us-sample --input read --target ipa
-ipa-map ipa-to-text --language en-US --input /sˈi/
-ipa-map map --language fr --scheme espeak-fr-fr --input eau --target ipa
+.\ipa-map.exe languages
+.\ipa-map.exe romanize --language ja --scheme cldr49-kana-subset --input コーヒー
+.\ipa-map.exe map --language en-US --scheme cmudict-us-sample --input read --target ipa
+.\ipa-map.exe ipa-to-text --language en-US --input /sˈi/
+.\ipa-map.exe map --language fr --scheme espeak-fr-fr --input eau --target ipa
 ```
 
 `ipa-tts` accepts the same JSON-output commands. Independent fixtures check
